@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+
+  /* Pagewise Core Design System Tokens (adapted from docs/ui-reference.png) */
+  --pw-backdrop: #d5d7dc;
+  --pw-shell: #161618;
+  --pw-dark: #19191b;
+  --pw-canvas: #e6e7e9;
+  --pw-card: #ffffff;
+  --pw-subtle: #f3f4f6;
+  --pw-lime: #d4f160;
+  --pw-lavender: #b8b2f3;
+  --pw-lavender-mid: #cfcBfa;
+  --pw-lavender-soft: #e5e3fc;
+  --pw-ink: #161618;
+  --pw-muted: #666870;
+  --pw-dark-muted: #9ca0ab;
+
+  /* Harmonize @arclux/arc-ui tokens with Pagewise palette */
+  --accent-primary: rgb(22, 22, 24);
+  --accent-primary-rgb: 22, 22, 24;
+  --accent-secondary: rgb(184, 178, 243);
+  --accent-secondary-rgb: 184, 178, 243;
+  --font-body-family: var(--font-jakarta);
+  --font-label-family: var(--font-jakarta);
+  --font-display-family: var(--font-jakarta);
+}
+
+html,
+body {
+  overflow-x: clip;
+  background-color: var(--pw-shell);
+  color: var(--pw-ink);
+  font-family: var(--font-jakarta), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Crisp keyboard focus states across light and dark surfaces */
+.pw-focus {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161618] focus-visible:ring-offset-2 focus-visible:ring-offset-white;
+}
+
+.pw-focus-dark {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4f160] focus-visible:ring-offset-2 focus-visible:ring-offset-[#161618];
+}
+
+/* Diagonal-hatched inactive pill bars matching docs/ui-reference.png Practice Activity chart */
+.pw-hatch-lime {
+  background-color: rgba(255, 255, 255, 0.03);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(212, 241, 96, 0.22) 0px,
+    rgba(212, 241, 96, 0.22) 1.5px,
+    transparent 1.5px,
+    transparent 6px
+  );
+}
+
+.pw-hatch-lavender {
+  background-color: rgba(255, 255, 255, 0.03);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(184, 178, 243, 0.22) 0px,
+    rgba(184, 178, 243, 0.22) 1.5px,
+    transparent 1.5px,
+    transparent 6px
+  );
+}
+
+/* Subtle glass surface separation for floating dark popovers without affecting flat bento cards */
+.pw-glass-popover {
+  background: rgba(22, 22, 24, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Tabular numeral enforcement for dashboard metrics & scores */
+.pw-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Touch ergonomics */
+button,
+a,
+select,
+input {
+  touch-action: manipulation;
+}
+
+/* Hold-to-delete completion pulse */
+@keyframes hold-delete-pulse {
+  from {
+    outline: 1px solid rgba(249, 115, 22, 0.9);
+    outline-offset: 0;
+  }
+  to {
+    outline: 1px solid rgba(249, 115, 22, 0);
+    outline-offset: 12px;
+  }
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
