@@ -29,8 +29,6 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000
-
 ## API key
 
 Pagewise needs a Google AI Studio (Gemini) API key for quiz generation — free tier, no billing card required. Get one at https://aistudio.google.com/apikey and paste it in Settings → Gemini API Key. The key is stored only in your browser.
