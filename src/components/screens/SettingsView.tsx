@@ -5,6 +5,7 @@ import {
   Check,
   CheckCircle2,
   Cpu,
+  ExternalLink,
   Eye,
   EyeOff,
   HardDrive,
@@ -282,6 +283,68 @@ export function SettingsView() {
                       <Eye className="size-4" aria-hidden="true" />
                     )}
                   </button>
+                </div>
+
+                {/* Step-by-Step Google AI Studio Setup Guide */}
+                <div className="mt-3 rounded-[18px] bg-[#f5f6f8] p-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-[12px] font-bold text-[#161618]">
+                      How to get a free key from Google AI Studio
+                    </p>
+                    <a
+                      href="https://aistudio.google.com/apikey"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="pw-focus inline-flex items-center gap-1 rounded-full bg-[#161618] px-2.5 py-1 text-[11px] font-bold text-[#d4f160] transition-colors hover:bg-[#27272b]"
+                    >
+                      <span>Open AI Studio</span>
+                      <ExternalLink className="size-3" aria-hidden="true" />
+                    </a>
+                  </div>
+
+                  <ol className="mt-2.5 space-y-1.5 text-[12px] leading-[1.45] text-[#52545c]">
+                    <li className="flex items-start gap-2">
+                      <span className="pw-num mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-[#161618] text-[10px] font-bold text-[#d4f160]">
+                        1
+                      </span>
+                      <span>
+                        Open{" "}
+                        <a
+                          href="https://aistudio.google.com/apikey"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-semibold text-[#161618] underline decoration-[#161618]/30 underline-offset-2 hover:decoration-[#161618]"
+                        >
+                          aistudio.google.com/apikey
+                        </a>{" "}
+                        and sign in with your Google account.
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="pw-num mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-[#161618] text-[10px] font-bold text-[#d4f160]">
+                        2
+                      </span>
+                      <span>
+                        Click <strong className="text-[#161618]">Create API key</strong> (free tier — no billing card required).
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="pw-num mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-[#161618] text-[10px] font-bold text-[#d4f160]">
+                        3
+                      </span>
+                      <span>
+                        Copy the key starting with <code className="rounded bg-white px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#161618]">AIzaSy…</code> and paste it above.
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="pw-num mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-[#161618] text-[10px] font-bold text-[#d4f160]">
+                        4
+                      </span>
+                      <span>
+                        Click <strong className="text-[#161618]">Save Key</strong>, then run <strong className="text-[#161618]">Test Connection</strong> to verify.
+                      </span>
+                    </li>
+                  </ol>
                 </div>
               </div>
 
